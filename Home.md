@@ -3,6 +3,7 @@ Django-sovelluksen tuotantoympäristö poikeaa sovelluskehityksen aikaisesta ymp
 
 <img width="688" height="921" alt="image" src="https://github.com/user-attachments/assets/4a71f3ba-65ac-4bd2-9475-c7cce8b03bb2" />
 
+
 **NGINX** on web-palvelu, joka toimii edustapalvelimena ja näkyy sekä internet-käyttäjille että lähiverkon ja langattoman lähiverkon verkon käyttäjille. Django-sovelluksen tietokantana on PostgreSQL-tietokantapalvelu, jossa säilytetään sovelluksen muuttuvia tietoja. Gunicorn on web-palvelu, joka luo yhteyden Django-sovellukseen. Käyttäjät muodostavat yhteyden NGINX-palvelimeen, joka ohjaa liikenteen Gunicorn:lle. Tarvittaessa edustapalvelimella voidaan ottaa käyttöön HTTPS-protokolla, jolloin liikenne työasemien ja palvelimen välillä saadaan salattua. Gunicorn-Django-PostgreSQL-liikenne voidaan jättää salaamatta, koska se tapahtuu ainoastaan koneen sisäisenä liikenteenä.
 
 ## NGINX
