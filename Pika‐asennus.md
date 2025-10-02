@@ -105,3 +105,144 @@ source .venv/bin/activate
 
 ## Django
 Asenna Djangoprojektin riippuvuudet:
+
+```shell
+pip install -r requirements.txt
+```
+Avaa `.env` -tiedosto **nano** editorilla:
+```shell
+nano .env
+```
+Tee tiedostoon seuraavat asetukset:
+```shell
+DB_NAME=varasto
+DB_USER=stockuser
+DB_PASSWORD=Q2werty7
+DB_HOST=localhost
+DB_PORT=5432
+```
+
+Tallenna ja poistu `ctrl` + `o`, `enter`, `ctrl` + `x`
+
+Suorita migraatio:
+
+```shell
+python manage.py migrate
+```
+Luo staattiset elementit:
+```shell
+python manage.py collectstatic
+```
+## Gunicorn-asennus
+Asenna Gunicorn-palvelin:
+
+```shell
+pip install gunicorn
+```
+
+## Palveluiden automaattinen käynnistys
+Siirry hakemistoon `/etc/systemd/system/`
+
+```shell
+cd /etc/systemd/system/
+```
+
+Luo tiedosto `gunicorn.socket`:
+```shell
+sudo nano gunicorn.socket
+```
+
+Lisää tiedostoon seuraavat rivit:
+```shell
+[Unit]
+Description=gunicorn socket
+
+[Socket]
+ListenStream=/run/gunicorn.sock
+# Our service won't need permissions for the socket, since it
+# inherits the file descriptor by socket activation.
+# Only the nginx daemon will need access to the socket:
+SocketUser=www-data
+SocketGroup=www-data
+# Once the user/group is correct, restrict the permissions:
+SocketMode=0660
+
+[Install]
+WantedBy=sockets.target
+```
+
+Tallenna muutokset `ctrl` + `o`, `enter`, `ctrl` + `x`
+
+Luo tiedosto `gunicorn.service`
+
+```shell 
+sudo nano gunicorn.service
+```
+
+Lisää tiedostoon seuraavat rivit:
+
+```shell
+[Unit]
+Description=gunicorn daemon
+Requires=gunicorn.socket
+After=network.target
+
+[Service]
+# gunicorn can let systemd know when it is ready
+Type=notify
+NotifyAccess=main
+# the specific user that our service will run as
+User=mikav
+Group=mikav
+# this user can be transiently created by systemd
+# DynamicUser=true
+RuntimeDirectory=varasto
+WorkingDirectory=/home/mikav/varasto
+ExecStart=/home/mikav/varasto/.venv/bin/gunicorn order_from_stock.wsgi
+ExecReload=/bin/kill -s HUP $MAINPID
+KillMode=mixed
+TimeoutStopSec=5
+PrivateTmp=true
+# if your app does not need administrative capabilities, let systemd know
+# ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Tallenna muutokset `ctrl` + `o`, `enter`, `ctrl` + `x`
+
+Tee symbolinen linkki soketille
+
+```shell
+sudo systemctl enable --now gunicorn.socket
+```
+
+## NGINX-konfiguraatio
+Siirry hakemistoon `/etc/nginx/sites-enabled/`:
+
+```shell
+cd /etc/nginx/sites-enabled/
+```
+
+Muokkaa tiedostoa `default`:
+
+```shell
+sudo nano default
+```
+
+Muokkaa oletussivun lataus `location` / muotoon:
+
+```shell
+        # Redirect home to Gunicorn server's socket defined in etc/systemd/system/gunicorn.sock
+	location / {
+        	proxy_pass http://unix:/run/gunicorn.sock;
+    	}
+```
+Luo määritys staattisille tiedostoille:
+```shell
+        # Redirect path to static files to correct directory
+        location /static/ {
+                alias /home/mikav/varasto/staticfiles/;
+        }
+```
