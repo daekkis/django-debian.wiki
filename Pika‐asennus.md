@@ -76,9 +76,9 @@ exit
 ```
 
 ## Repositorion kloonaus
-Varmista, että olet ensimmäisenä käyttäjänä (ennik) kotihakemistossa.
+Varmista, että olet ensimmäisenä käyttäjänä (`ennik`) kotihakemistossa.
 
-Koloonaa Githubista sovelluksen repositorio:
+Kloonaa **Githubista** sovelluksen repositorio:
 
 ```shell
 git clone https://github.com/dildorababaerova/varasto
