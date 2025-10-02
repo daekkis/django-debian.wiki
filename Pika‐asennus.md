@@ -35,3 +35,47 @@ sudo apt install python3-pip
 ```shell
 sudo apt install python3-venv
 ```
+
+## Tietokannan luonti
+Aseta `postgres`-käyttäjän salasana:
+
+```shell
+sudo passwd postgres
+```
+
+```shell
+sudo su postgres
+```
+
+Käynnistä SQL-tulkki:
+
+```shell
+psql
+```
+Luo tietokanta `varasto` ja käyttäjä `stockuser` sekä määrittele käyttöoikeudet:
+
+```shell
+CREATE USER stockuser WITH PASSWORD 'Q2werty7';
+CREATE DATABASE varasto;
+ALTER DATABASE varasto OWNER TO stockuser;
+GRANT ALL PRIVILEGES ON DATABASE varasto TO postgres;
+```
+
+Poistu tulkista ja palaa takaisin ensimmäiseksi käyttäjäksi:
+
+```shell
+q
+```
+
+```shell
+exit
+```
+
+```shell
+exit
+```
+
+## Repositorion kloonaus
+Varmista, että olet ensimmäisenä käyttäjänä (ennik) kotihakemistossa.
+
+Koloonaa Githubista sovelluksen repositorio:
