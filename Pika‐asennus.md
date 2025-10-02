@@ -192,12 +192,12 @@ After=network.target
 Type=notify
 NotifyAccess=main
 # the specific user that our service will run as
-User=mikav
-Group=mikav
+User=ennik
+Group=ennik
 # this user can be transiently created by systemd
 # DynamicUser=true
 RuntimeDirectory=varasto
-WorkingDirectory=/home/mikav/varasto
+WorkingDirectory=/home/ennik/varasto
 ExecStart=/home/mikav/varasto/.venv/bin/gunicorn order_from_stock.wsgi
 ExecReload=/bin/kill -s HUP $MAINPID
 KillMode=mixed
@@ -243,6 +243,27 @@ Luo määritys staattisille tiedostoille:
 ```shell
         # Redirect path to static files to correct directory
         location /static/ {
-                alias /home/mikav/varasto/staticfiles/;
+                alias /home/ennik/varasto/staticfiles/;
         }
 ```
+
+Tallenna muutokset `ctrl` + `o`, `enter`, `ctrl` + `x`
+
+Anna tarvittavat oikeudet ensimmäisen käyttäjän kotihakemistoon:
+
+```shell
+sudo chmod 711 /home/ennik
+```
+
+Anna tarvittavat oikeudet ensimmäisen käyttäjän varastohakemistoon:
+
+```shell
+sudo chmod 711 /home/ennik/varasto
+```
+Anna tarvittavat oikeudet ensimmäisen staattisiin tiedostoihin:
+
+```shell
+sudo chmod 755 /home/ennik/varasto/staticfiles
+```
+
+Käynnistä kone uudelleen ja testaa toimivatko sivut oikein.
