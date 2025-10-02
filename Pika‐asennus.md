@@ -64,7 +64,7 @@ GRANT ALL PRIVILEGES ON DATABASE varasto TO postgres;
 Poistu tulkista ja palaa takaisin ensimmäiseksi käyttäjäksi:
 
 ```shell
-q
+\q
 ```
 
 ```shell
@@ -79,3 +79,29 @@ exit
 Varmista, että olet ensimmäisenä käyttäjänä (ennik) kotihakemistossa.
 
 Koloonaa Githubista sovelluksen repositorio:
+
+```shell
+git clone https://github.com/dildorababaerova/varasto
+```
+
+Siirry `varasto`-hakemistoon:
+
+```shell
+cd varasto
+```
+
+## Virtuaaliympäristön luonti
+Luo Python-virtuaaliympäristö:
+
+```shell 
+python3 -m venv .venv
+```
+
+aktivoi virtuaaliympäristö:
+
+```shell
+source .venv/bin/activate
+```
+
+## Django
+Asenna Djangoprojektin riippuvuudet:
