@@ -58,3 +58,10 @@ Tietokantojen käsittelyä ja datan syöttämistä varten asennetaan **DBeaver C
 3. Poista alkuperäiset linkit, mutta jätä lisenssitiedosto
 4. Lisää ladattu ajuri (se kannattaa kopioida omaan hakemistoon, esim. C:\JDBC Tallenna asetukset ja testaa yhteyden toiminta.
 
+##  SQL Power Architect
+Tietokantojen taulujen suunnitteluun ja luontiskriptien tekemiseen voi käyttää SQL Power Architect -sovellusta. Sen voi ladata [Best of BI:n sivustota](https://bestofbi.com/architect-download/). Seuraavassa kuvassa on sovelluksen avulla suunniteltu laiterekisteri.
+
+<img width="894" height="611" alt="image" src="https://github.com/user-attachments/assets/cfa41729-94a9-4381-970c-32e5f6a6c0f2" />
+
+## Tietokantaraportointi
+Tietokantoihin tallennetusta tidosta saadaan muodostettua erilaisia raportteja kyselyiden (query) avulla. Toistuvaan raportointiin tarvittavat kyselyta tallennetaan näkyminä (view) tietokantaan. Aikaisemmin käytettiin erilaisia raporttigeneraattoreita paperitulosteiden luomiseen. Nykyisin tehdään yleensä tiedonsiirto johonkin laskentatyökaluun, kuten Exceliin.
