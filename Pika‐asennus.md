@@ -5,7 +5,7 @@ Jos palvelinta ollaan asentamassa aiemmin luotuun virtuaalikoneeseen, asennus vo
 Tehdään ensimmäisestä käyttäjästä `sudoers`-ryhmän jäsen. Jos olet kirjautunut pääkäyttötunnuksella (`root`) voit tehdä luonnin suoraan. Jos olet tavallisena käyttäjänä, vaihda pääkäyttäjäksi ensin. Korvaa `ennik` käyttämälläsi tunnuksella.
 
 ```shell
-su- 1
+su -l
 ```
 
 ```shell
